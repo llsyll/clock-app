@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>时钟</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #fff;
+    }
+    .clock {
+      font-size: clamp(4rem, 15vw, 10rem);
+      font-weight: 200;
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 60px rgba(255,255,255,0.3);
+      font-variant-numeric: tabular-nums;
+    }
+    .date {
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      font-weight: 300;
+      margin-top: 1rem;
+      opacity: 0.7;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock" id="clock">00:00:00</div>
+  <div class="date" id="date">加载中...</div>
+  <script>
+    function update() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+      
+      const weekDays = ['日','一','二','三','四','五','六'];
+      const y = now.getFullYear();
+      const mo = now.getMonth() + 1;
+      const d = now.getDate();
+      const w = weekDays[now.getDay()];
+      document.getElementById('date').textContent = `${y}年${mo}月${d}日 星期${w}`;
+    }
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
